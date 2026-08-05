@@ -1,0 +1,21 @@
+const daftarJamKerja = [9, 9 ,8, 10, 12, 7, 9];
+
+function hitungGajiMingguan(daftarJamKerja) {
+    const GajiPerjam = 50000;
+    let GajiNormal = 0;
+    const GajiLemburPerjam = 75000;
+    const JamKerjaNormal = 40;
+    let totalJamKerja = 0;
+     for (let i = 0; i < daftarJamKerja.length; i++) {
+        totalJamKerja += daftarJamKerja[i]; 
+    } 
+    if (totalJamKerja > JamKerjaNormal) {
+        let JamLembur = totalJamKerja - JamKerjaNormal;
+        let Gajilembur = JamLembur * GajiLemburPerjam;
+        let GajiBersih = (40 * GajiPerjam) + Gajilembur;
+        return GajiBersih; 
+        } else {
+            GajiNormal = totalJamKerja * GajiPerjam;
+            return GajiNormal;
+        }
+} console.log(`Gaji Mingguan: Rp.${hitungGajiMingguan(daftarJamKerja)}`);
